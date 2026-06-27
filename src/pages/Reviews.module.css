@@ -1,0 +1,23 @@
+.carousel { display: flex; align-items: center; gap: 20px; padding: 40px; border-radius: var(--radius-lg); }
+.nav { display: grid; place-items: center; width: 50px; height: 50px; min-width: 50px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); color: var(--text); transition: all 0.2s; }
+.nav:hover { background: var(--gradient-brand); color: #fff; transform: scale(1.08); }
+.slide { flex: 1; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; min-height: 220px; justify-content: center; }
+.quote { color: var(--brand-400); opacity: 0.5; }
+.stars { display: flex; gap: 4px; }
+.text { font-size: clamp(1.05rem, 2vw, 1.4rem); max-width: 640px; color: var(--text); font-family: var(--font-display); line-height: 1.5; }
+.author { display: flex; align-items: center; gap: 12px; }
+.avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.avatarSm { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.author strong { display: block; }
+.author span { font-size: 0.82rem; color: var(--text-muted); }
+
+.dots { display: flex; justify-content: center; gap: 8px; margin: 22px 0 8px; }
+.dot, .dotActive { width: 9px; height: 9px; border-radius: 50%; background: var(--border); transition: all 0.3s; }
+.dotActive { width: 28px; border-radius: 999px; background: var(--gradient-brand); }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+.card { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.cardText { color: var(--text-soft); flex: 1; }
+
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .carousel { padding: 28px 16px; } }

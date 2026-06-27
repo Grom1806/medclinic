@@ -1,0 +1,7 @@
+.list { display: flex; flex-direction: column; gap: 14px; }
+.item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; transition: box-shadow 0.3s, border-color 0.3s; }
+.item.active { box-shadow: var(--shadow-md); border-color: transparent; }
+.head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 24px; text-align: left; font-family: var(--font-display); font-weight: 700; font-size: 1.08rem; color: var(--text); }
+.plus { display: grid; place-items: center; width: 36px; height: 36px; min-width: 36px; border-radius: 50%; background: var(--gradient-soft); color: var(--brand-600); transition: transform 0.3s ease; }
+.active .plus { background: var(--gradient-brand); color: #fff; }
+.body { padding: 0 24px 24px; color: var(--text-soft); font-size: 1rem; }

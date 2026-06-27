@@ -1,0 +1,12 @@
+{
+  "name": "AURA clinic",
+  "short_name": "AURA",
+  "description": "Современная медицинская клиника — онлайн-запись к врачам",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f8fb",
+  "theme_color": "#0ea5a4",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
