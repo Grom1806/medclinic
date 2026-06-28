@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import { Phone, Mail, MapPin, Send, Facebook, Instagram, Youtube } from 'lucide-react'
+import { useT } from '../i18n'
 import styles from './Footer.module.css'
 
 export default function Footer() {
+  const t = useT()
   return (
     <footer className={styles.footer}>
       <div className="container">
@@ -12,10 +14,7 @@ export default function Footer() {
               <span className={styles.logoMark} aria-hidden>✚</span>
               <span>AURA<small>clinic</small></span>
             </Link>
-            <p className={styles.about}>
-              Современная медицинская клиника полного цикла. Доверие тысяч пациентов,
-              более 50 направлений и забота на каждом этапе лечения.
-            </p>
+            <p className={styles.about}>{t.footer.about}</p>
             <div className={styles.social}>
               <a href="#" aria-label="Facebook"><Facebook size={18} /></a>
               <a href="#" aria-label="Instagram"><Instagram size={18} /></a>
@@ -24,38 +23,38 @@ export default function Footer() {
           </div>
 
           <div className={styles.col}>
-            <h4>Навигация</h4>
-            <Link to="/about">О клинике</Link>
-            <Link to="/doctors">Врачи</Link>
-            <Link to="/services">Услуги</Link>
-            <Link to="/prices">Цены</Link>
-            <Link to="/faq">FAQ</Link>
+            <h4>{t.footer.navTitle}</h4>
+            <Link to="/about">{t.nav.about}</Link>
+            <Link to="/doctors">{t.nav.doctors}</Link>
+            <Link to="/services">{t.nav.services}</Link>
+            <Link to="/prices">{t.nav.prices}</Link>
+            <Link to="/faq">{t.nav.faq}</Link>
           </div>
 
           <div className={styles.col}>
-            <h4>Пациентам</h4>
-            <Link to="/booking">Онлайн-запись</Link>
-            <Link to="/contacts">Контакты</Link>
-            <a href="#">Личный кабинет</a>
-            <a href="#">Политика конфиденциальности</a>
-            <a href="#">Лицензии</a>
+            <h4>{t.footer.patientsTitle}</h4>
+            <Link to="/booking">{t.common.onlineBooking}</Link>
+            <Link to="/contacts">{t.nav.contacts}</Link>
+            <a href="#">{t.footer.account}</a>
+            <a href="#">{t.footer.privacy}</a>
+            <a href="#">{t.footer.licenses}</a>
           </div>
 
           <div className={styles.col}>
-            <h4>Контакты</h4>
+            <h4>{t.footer.contactsTitle}</h4>
             <a href="tel:+74951234567"><Phone size={15} /> +7 495 123-45-67</a>
             <a href="mailto:info@aura-clinic.ru"><Mail size={15} /> info@aura-clinic.ru</a>
-            <span><MapPin size={15} /> Москва, ул. Здоровья, 15</span>
+            <span><MapPin size={15} /> {t.contacts.addressValue}</span>
             <form className={styles.subscribe} onSubmit={(e) => e.preventDefault()}>
-              <input type="email" placeholder="Email для новостей" aria-label="Email" required />
-              <button aria-label="Подписаться"><Send size={16} /></button>
+              <input type="email" placeholder={t.footer.subscribePh} aria-label="Email" required />
+              <button aria-label="Subscribe"><Send size={16} /></button>
             </form>
           </div>
         </div>
 
         <div className={styles.bottom}>
-          <span>© {new Date().getFullYear()} AURA clinic. Все права защищены.</span>
-          <span>Лицензия № ЛО-77-01-000000 от 01.01.2024</span>
+          <span>© {new Date().getFullYear()} AURA clinic. {t.footer.rights}</span>
+          <span>{t.footer.license}</span>
         </div>
       </div>
     </footer>

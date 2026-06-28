@@ -3,16 +3,20 @@ import { Tag, ArrowRight } from 'lucide-react'
 import Page from '../components/Page'
 import PageHeader from '../components/PageHeader'
 import Reveal from '../components/Reveal'
-import { promos } from '../data/content'
+import { useContent } from '../data/content'
+import { useT } from '../i18n'
 import styles from './Promos.module.css'
 
 export default function Promos() {
+  const t = useT()
+  const { promos } = useContent()
+
   return (
-    <Page title="Акции">
+    <Page title={t.promos.title}>
       <PageHeader
-        title="Акции и спецпредложения"
-        subtitle="Выгодные программы обследования и скидки на популярные услуги клиники."
-        crumbs={[{ label: 'Акции' }]}
+        title={t.promos.title}
+        subtitle={t.promos.subtitle}
+        crumbs={[{ label: t.promos.title }]}
       />
       <section className="section-sm" style={{ paddingTop: 24 }}>
         <div className="container">
@@ -26,7 +30,7 @@ export default function Promos() {
                   <p>{p.desc}</p>
                   <div className={styles.foot}>
                     <span className={styles.until}>{p.until}</span>
-                    <Link to="/booking" className="btn btn-primary btn-sm">Записаться <ArrowRight size={15} /></Link>
+                    <Link to="/booking" className="btn btn-primary btn-sm">{t.common.book} <ArrowRight size={15} /></Link>
                   </div>
                 </article>
               </Reveal>

@@ -4,18 +4,21 @@ import { Plus } from 'lucide-react'
 import Page from '../components/Page'
 import PageHeader from '../components/PageHeader'
 import Reveal from '../components/Reveal'
-import { faqs } from '../data/content'
+import { useContent } from '../data/content'
+import { useT } from '../i18n'
 import styles from './Faq.module.css'
 
 export default function Faq() {
+  const t = useT()
+  const { faqs } = useContent()
   const [open, setOpen] = useState<number | null>(0)
 
   return (
-    <Page title="FAQ">
+    <Page title={t.nav.faq}>
       <PageHeader
-        title="Частые вопросы"
-        subtitle="Ответы на популярные вопросы о записи, приёме и работе клиники."
-        crumbs={[{ label: 'FAQ' }]}
+        title={t.faq.title}
+        subtitle={t.faq.subtitle}
+        crumbs={[{ label: t.nav.faq }]}
       />
       <section className="section-sm" style={{ paddingTop: 24 }}>
         <div className="container" style={{ maxWidth: 840 }}>

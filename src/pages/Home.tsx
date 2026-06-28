@@ -7,8 +7,9 @@ import Icon from '../components/Icon'
 import Avatar from '../components/Avatar'
 import StatCounter from '../components/StatCounter'
 import DoctorCard from '../components/DoctorCard'
-import { advantages, services, stats, reviews } from '../data/content'
-import { doctors } from '../data/doctors'
+import { useContent } from '../data/content'
+import { useDoctors } from '../data/doctors'
+import { useT } from '../i18n'
 import styles from './Home.module.css'
 
 const cascade = {
@@ -21,8 +22,12 @@ const item = {
 }
 
 export default function Home() {
+  const t = useT()
+  const { advantages, services, stats, reviews } = useContent()
+  const doctors = useDoctors()
+
   return (
-    <Page title="Главная">
+    <Page title={t.nav.home}>
       {/* HERO */}
       <section className={styles.hero}>
         <div className={styles.heroBg} aria-hidden>
@@ -31,17 +36,14 @@ export default function Home() {
         </div>
         <div className={`container ${styles.heroInner}`}>
           <motion.div className={styles.heroText} variants={cascade} initial="hidden" animate="show">
-            <motion.span className="eyebrow" variants={item}><ShieldCheck size={14} /> Лицензированная клиника №1</motion.span>
+            <motion.span className="eyebrow" variants={item}><ShieldCheck size={14} /> {t.home.heroBadge}</motion.span>
             <motion.h1 className={styles.title} variants={item}>
-              Современная медицина, которой <span className="gradient-text">доверяют тысячи</span> пациентов
+              {t.home.heroTitle1}<span className="gradient-text">{t.home.heroTitleAccent}</span>{t.home.heroTitle2}
             </motion.h1>
-            <motion.p className={styles.lead} variants={item}>
-              Опытные врачи, оборудование экспертного класса и онлайн-запись за одну минуту.
-              Заботимся о вашем здоровье каждый день.
-            </motion.p>
+            <motion.p className={styles.lead} variants={item}>{t.home.heroLead}</motion.p>
             <motion.div className={styles.heroBtns} variants={item}>
-              <Link to="/booking" className="btn btn-primary"><CalendarPlus size={18} /> Записаться на приём</Link>
-              <Link to="/doctors" className="btn btn-ghost"><Users size={18} /> Наши врачи</Link>
+              <Link to="/booking" className="btn btn-primary"><CalendarPlus size={18} /> {t.common.bookAppointment}</Link>
+              <Link to="/doctors" className="btn btn-ghost"><Users size={18} /> {t.common.ourDoctors}</Link>
             </motion.div>
             <motion.div className={styles.heroTrust} variants={item}>
               <div className={styles.avatars}>
@@ -54,7 +56,7 @@ export default function Home() {
                   {[1, 2, 3, 4, 5].map((i) => <Star key={i} size={15} fill="#f59e0b" color="#f59e0b" />)}
                   <strong>4.9</strong>
                 </div>
-                <span>более 5 000 отзывов пациентов</span>
+                <span>{t.home.trust}</span>
               </div>
             </motion.div>
           </motion.div>
@@ -66,16 +68,16 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className={styles.doctorCard}>
-              <Avatar src="https://i.pravatar.cc/600?img=45" name="Доктор" className={styles.doctorImg} />
+              <Avatar src="https://i.pravatar.cc/600?img=45" name="AURA" className={styles.doctorImg} />
             </div>
             <motion.div className={`glass ${styles.floatCard} ${styles.float1}`}
               animate={{ y: [0, -12, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}>
-              <strong>25 000+</strong><span>пациентов в год</span>
+              <strong>25 000+</strong><span>{t.home.floatPatients}</span>
             </motion.div>
             <motion.div className={`glass ${styles.floatCard} ${styles.float2}`}
               animate={{ y: [0, 12, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}>
               <ShieldCheck size={20} color="var(--brand-600)" />
-              <div><strong>98%</strong><span>довольных клиентов</span></div>
+              <div><strong>98%</strong><span>{t.home.floatSatisfied}</span></div>
             </motion.div>
           </motion.div>
         </div>
@@ -84,8 +86,8 @@ export default function Home() {
       {/* ADVANTAGES */}
       <section className="section">
         <div className="container">
-          <Reveal dir="up"><span className="eyebrow">Почему мы</span></Reveal>
-          <Reveal dir="up" delay={0.05}><h2 className="section-title">Преимущества клиники AURA</h2></Reveal>
+          <Reveal dir="up"><span className="eyebrow">{t.home.advEyebrow}</span></Reveal>
+          <Reveal dir="up" delay={0.05}><h2 className="section-title">{t.home.advTitle}</h2></Reveal>
           <div className={styles.advGrid}>
             {advantages.map((a, i) => (
               <Reveal key={a.title} dir="up" delay={i * 0.06}>
@@ -114,10 +116,10 @@ export default function Home() {
         <div className="container">
           <div className={styles.headRow}>
             <div>
-              <Reveal dir="up"><span className="eyebrow">Направления</span></Reveal>
-              <Reveal dir="up" delay={0.05}><h2 className="section-title">Популярные услуги</h2></Reveal>
+              <Reveal dir="up"><span className="eyebrow">{t.home.servEyebrow}</span></Reveal>
+              <Reveal dir="up" delay={0.05}><h2 className="section-title">{t.home.servTitle}</h2></Reveal>
             </div>
-            <Reveal dir="right"><Link to="/services" className="btn btn-ghost">Все услуги <ArrowRight size={16} /></Link></Reveal>
+            <Reveal dir="right"><Link to="/services" className="btn btn-ghost">{t.common.allServices} <ArrowRight size={16} /></Link></Reveal>
           </div>
           <div className={styles.servGrid}>
             {services.map((s, i) => (
@@ -131,8 +133,8 @@ export default function Home() {
                     <h3>{s.title}</h3>
                     <p>{s.desc}</p>
                     <div className={styles.servFoot}>
-                      <span>от {s.from.toLocaleString('ru-RU')} ₽</span>
-                      <Link to="/services" className={styles.servMore}>Подробнее <ArrowRight size={15} /></Link>
+                      <span>{t.from} {s.from.toLocaleString(t.locale)} {t.currency}</span>
+                      <Link to="/services" className={styles.servMore}>{t.common.more} <ArrowRight size={15} /></Link>
                     </div>
                   </div>
                 </article>
@@ -147,10 +149,10 @@ export default function Home() {
         <div className="container">
           <div className={styles.headRow}>
             <div>
-              <Reveal dir="up"><span className="eyebrow">Команда</span></Reveal>
-              <Reveal dir="up" delay={0.05}><h2 className="section-title">Наши специалисты</h2></Reveal>
+              <Reveal dir="up"><span className="eyebrow">{t.home.teamEyebrow}</span></Reveal>
+              <Reveal dir="up" delay={0.05}><h2 className="section-title">{t.home.teamTitle}</h2></Reveal>
             </div>
-            <Reveal dir="right"><Link to="/doctors" className="btn btn-ghost">Все врачи <ArrowRight size={16} /></Link></Reveal>
+            <Reveal dir="right"><Link to="/doctors" className="btn btn-ghost">{t.common.allDoctors} <ArrowRight size={16} /></Link></Reveal>
           </div>
           <div className={styles.docGrid}>
             {doctors.slice(0, 4).map((d, i) => (
@@ -163,8 +165,8 @@ export default function Home() {
       {/* REVIEWS */}
       <section className="section">
         <div className="container">
-          <Reveal dir="up"><span className="eyebrow">Отзывы</span></Reveal>
-          <Reveal dir="up" delay={0.05}><h2 className="section-title">Что говорят пациенты</h2></Reveal>
+          <Reveal dir="up"><span className="eyebrow">{t.home.revEyebrow}</span></Reveal>
+          <Reveal dir="up" delay={0.05}><h2 className="section-title">{t.home.revTitle}</h2></Reveal>
           <div className={styles.revGrid}>
             {reviews.slice(0, 3).map((r, i) => (
               <Reveal key={r.name} dir="up" delay={i * 0.07}>
@@ -190,10 +192,10 @@ export default function Home() {
           <Reveal dir="scale">
             <div className={styles.cta}>
               <div>
-                <h2>Запишитесь на приём прямо сейчас</h2>
-                <p>Выберите специалиста и удобное время — подтверждение придёт мгновенно.</p>
+                <h2>{t.home.ctaTitle}</h2>
+                <p>{t.home.ctaText}</p>
               </div>
-              <Link to="/booking" className="btn btn-primary"><CalendarPlus size={18} /> Онлайн-запись</Link>
+              <Link to="/booking" className="btn btn-primary"><CalendarPlus size={18} /> {t.common.onlineBooking}</Link>
             </div>
           </Reveal>
         </div>

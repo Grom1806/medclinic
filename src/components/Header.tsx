@@ -3,25 +3,25 @@ import { Link, NavLink } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Moon, Sun, Phone, CalendarPlus } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
+import { useLang, useT, LANGS, type Lang } from '../i18n'
 import styles from './Header.module.css'
-
-const links = [
-  { to: '/', label: 'Главная' },
-  { to: '/about', label: 'О клинике' },
-  { to: '/doctors', label: 'Врачи' },
-  { to: '/services', label: 'Услуги' },
-  { to: '/prices', label: 'Цены' },
-  { to: '/faq', label: 'FAQ' },
-  { to: '/contacts', label: 'Контакты' },
-]
-
-const langs = ['RU', 'EN', 'DE']
 
 export default function Header() {
   const { theme, toggle } = useTheme()
+  const { lang, setLang } = useLang()
+  const t = useT()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const [lang, setLang] = useState('RU')
+
+  const links = [
+    { to: '/', label: t.nav.home },
+    { to: '/about', label: t.nav.about },
+    { to: '/doctors', label: t.nav.doctors },
+    { to: '/services', label: t.nav.services },
+    { to: '/prices', label: t.nav.prices },
+    { to: '/faq', label: t.nav.faq },
+    { to: '/contacts', label: t.nav.contacts },
+  ]
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -42,7 +42,7 @@ export default function Header() {
           <span className={styles.logoText}>AURA<small>clinic</small></span>
         </Link>
 
-        <nav className={styles.nav} aria-label="Основная навигация">
+        <nav className={styles.nav} aria-label="navigation">
           {links.map((l) => (
             <NavLink
               key={l.to}
@@ -61,27 +61,27 @@ export default function Header() {
             <span>+7 495 123-45-67</span>
           </a>
 
-          <div className={styles.lang} role="group" aria-label="Язык">
-            {langs.map((l) => (
+          <div className={styles.lang} role="group" aria-label="Language">
+            {LANGS.map((l: Lang) => (
               <button
                 key={l}
                 className={`${styles.langBtn} ${lang === l ? styles.langActive : ''}`}
                 onClick={() => setLang(l)}
               >
-                {l}
+                {l.toUpperCase()}
               </button>
             ))}
           </div>
 
-          <button className={styles.icon} onClick={toggle} aria-label="Переключить тему">
+          <button className={styles.icon} onClick={toggle} aria-label="theme">
             {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
           </button>
 
           <Link to="/booking" className={`btn btn-primary btn-sm ${styles.cta}`}>
-            <CalendarPlus size={16} /> Записаться
+            <CalendarPlus size={16} /> {t.common.book}
           </Link>
 
-          <button className={styles.burger} onClick={() => setOpen((v) => !v)} aria-label="Меню" aria-expanded={open}>
+          <button className={styles.burger} onClick={() => setOpen((v) => !v)} aria-label="menu" aria-expanded={open}>
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
@@ -109,7 +109,7 @@ export default function Header() {
             ))}
             <a href="tel:+74951234567" className={styles.mobileLink}><Phone size={16} /> +7 495 123-45-67</a>
             <Link to="/booking" className="btn btn-primary" onClick={() => setOpen(false)}>
-              <CalendarPlus size={16} /> Записаться на приём
+              <CalendarPlus size={16} /> {t.common.bookAppointment}
             </Link>
           </motion.div>
         )}

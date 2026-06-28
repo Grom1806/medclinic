@@ -5,23 +5,20 @@ import PageHeader from '../components/PageHeader'
 import Reveal from '../components/Reveal'
 import Icon from '../components/Icon'
 import Avatar from '../components/Avatar'
-import { services } from '../data/content'
+import { useContent } from '../data/content'
+import { useT } from '../i18n'
 import styles from './Services.module.css'
 
-const features = [
-  'Приём в день обращения',
-  'Расшифровка результатов врачом',
-  'Современное оборудование',
-  'Результаты в личном кабинете',
-]
-
 export default function Services() {
+  const t = useT()
+  const { services } = useContent()
+
   return (
-    <Page title="Услуги">
+    <Page title={t.nav.services}>
       <PageHeader
-        title="Услуги и направления"
-        subtitle="Более 50 медицинских направлений под одной крышей. Выберите услугу и запишитесь онлайн."
-        crumbs={[{ label: 'Услуги' }]}
+        title={t.services.title}
+        subtitle={t.services.subtitle}
+        crumbs={[{ label: t.nav.services }]}
       />
       <section className="section-sm" style={{ paddingTop: 24 }}>
         <div className="container">
@@ -37,8 +34,8 @@ export default function Services() {
                     <h3>{s.title}</h3>
                     <p>{s.desc}</p>
                     <div className={styles.foot}>
-                      <span>от {s.from.toLocaleString('ru-RU')} ₽</span>
-                      <Link to="/booking" className="btn btn-primary btn-sm">Записаться <ArrowRight size={15} /></Link>
+                      <span>{t.from} {s.from.toLocaleString(t.locale)} {t.currency}</span>
+                      <Link to="/booking" className="btn btn-primary btn-sm">{t.common.book} <ArrowRight size={15} /></Link>
                     </div>
                   </div>
                 </article>
@@ -49,13 +46,13 @@ export default function Services() {
           <Reveal dir="scale">
             <div className={`glass ${styles.banner}`}>
               <div>
-                <h2>Не нашли нужную услугу?</h2>
-                <p>Мы работаем по более чем 50 направлениям. Свяжитесь с нами — подберём специалиста.</p>
+                <h2>{t.services.bannerTitle}</h2>
+                <p>{t.services.bannerText}</p>
                 <ul className={styles.features}>
-                  {features.map((f) => <li key={f}><Check size={16} /> {f}</li>)}
+                  {t.services.features.map((f) => <li key={f}><Check size={16} /> {f}</li>)}
                 </ul>
               </div>
-              <Link to="/contacts" className="btn btn-primary">Связаться с нами</Link>
+              <Link to="/contacts" className="btn btn-primary">{t.common.contactUs}</Link>
             </div>
           </Reveal>
         </div>

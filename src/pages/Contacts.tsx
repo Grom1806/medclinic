@@ -3,20 +3,22 @@ import { Phone, Mail, MapPin, Clock, Send, CheckCircle2 } from 'lucide-react'
 import Page from '../components/Page'
 import PageHeader from '../components/PageHeader'
 import Reveal from '../components/Reveal'
+import { useT } from '../i18n'
 import styles from './Contacts.module.css'
 
 type Errors = { name?: string; phone?: string; message?: string }
 
 export default function Contacts() {
+  const t = useT()
   const [form, setForm] = useState({ name: '', phone: '', message: '' })
   const [errors, setErrors] = useState<Errors>({})
   const [sent, setSent] = useState(false)
 
   const validate = () => {
     const e: Errors = {}
-    if (form.name.trim().length < 2) e.name = 'Введите имя'
-    if (!/^[\d+\-()\s]{6,}$/.test(form.phone.trim())) e.phone = 'Введите корректный телефон'
-    if (form.message.trim().length < 5) e.message = 'Слишком короткое сообщение'
+    if (form.name.trim().length < 2) e.name = t.contacts.errName
+    if (!/^[\d+\-()\s]{6,}$/.test(form.phone.trim())) e.phone = t.contacts.errPhone
+    if (form.message.trim().length < 5) e.message = t.contacts.errMessage
     setErrors(e)
     return Object.keys(e).length === 0
   }
@@ -31,18 +33,18 @@ export default function Contacts() {
   }
 
   const info = [
-    { icon: Phone, label: 'Телефон', value: '+7 495 123-45-67', href: 'tel:+74951234567' },
-    { icon: Mail, label: 'Email', value: 'info@aura-clinic.ru', href: 'mailto:info@aura-clinic.ru' },
-    { icon: MapPin, label: 'Адрес', value: 'Москва, ул. Здоровья, 15' },
-    { icon: Clock, label: 'Часы работы', value: 'Ежедневно 8:00 – 21:00' },
+    { icon: Phone, label: t.contacts.phone, value: '+7 495 123-45-67', href: 'tel:+74951234567' },
+    { icon: Mail, label: t.contacts.email, value: 'info@aura-clinic.ru', href: 'mailto:info@aura-clinic.ru' },
+    { icon: MapPin, label: t.contacts.address, value: t.contacts.addressValue },
+    { icon: Clock, label: t.contacts.hours, value: t.contacts.hoursValue },
   ]
 
   return (
-    <Page title="Контакты">
+    <Page title={t.contacts.title}>
       <PageHeader
-        title="Контакты"
-        subtitle="Свяжитесь с нами удобным способом или оставьте заявку — мы перезвоним в течение 15 минут."
-        crumbs={[{ label: 'Контакты' }]}
+        title={t.contacts.title}
+        subtitle={t.contacts.subtitle}
+        crumbs={[{ label: t.nav.contacts }]}
       />
       <section className="section-sm" style={{ paddingTop: 24 }}>
         <div className="container">
@@ -60,9 +62,9 @@ export default function Contacts() {
                     </div>
                   ))}
                 </div>
-                <div className={styles.map} aria-label="Карта расположения клиники">
+                <div className={styles.map} aria-label="AURA clinic map">
                   <iframe
-                    title="Карта клиники AURA"
+                    title="AURA clinic map"
                     src="https://www.openstreetmap.org/export/embed.html?bbox=37.60%2C55.74%2C37.64%2C55.76&layer=mapnik"
                     loading="lazy"
                   />
@@ -73,27 +75,27 @@ export default function Contacts() {
 
             <Reveal dir="right">
               <form className={`glass ${styles.form}`} onSubmit={submit} noValidate>
-                <h3>Оставить заявку</h3>
+                <h3>{t.contacts.formTitle}</h3>
                 <label>
-                  <span>Имя</span>
-                  <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Ваше имя" aria-invalid={!!errors.name} />
+                  <span>{t.contacts.name}</span>
+                  <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t.contacts.namePh} aria-invalid={!!errors.name} />
                   {errors.name && <em>{errors.name}</em>}
                 </label>
                 <label>
-                  <span>Телефон</span>
-                  <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+7 ___ ___-__-__" aria-invalid={!!errors.phone} />
+                  <span>{t.contacts.phone}</span>
+                  <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder={t.contacts.phonePh} aria-invalid={!!errors.phone} />
                   {errors.phone && <em>{errors.phone}</em>}
                 </label>
                 <label>
-                  <span>Сообщение</span>
-                  <textarea rows={4} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Опишите ваш вопрос" aria-invalid={!!errors.message} />
+                  <span>{t.contacts.message}</span>
+                  <textarea rows={4} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder={t.contacts.messagePh} aria-invalid={!!errors.message} />
                   {errors.message && <em>{errors.message}</em>}
                 </label>
                 <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
-                  <Send size={16} /> Отправить заявку
+                  <Send size={16} /> {t.contacts.submit}
                 </button>
                 {sent && (
-                  <div className={styles.success}><CheckCircle2 size={18} /> Заявка отправлена! Мы скоро свяжемся с вами.</div>
+                  <div className={styles.success}><CheckCircle2 size={18} /> {t.contacts.success}</div>
                 )}
               </form>
             </Reveal>

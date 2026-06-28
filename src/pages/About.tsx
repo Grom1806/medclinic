@@ -5,39 +5,38 @@ import PageHeader from '../components/PageHeader'
 import Reveal from '../components/Reveal'
 import Avatar from '../components/Avatar'
 import StatCounter from '../components/StatCounter'
-import { stats } from '../data/content'
+import { useContent } from '../data/content'
+import { useT } from '../i18n'
 import styles from './About.module.css'
 
-const values = [
-  { icon: ShieldCheck, title: 'Доказательная медицина', desc: 'Лечим по международным протоколам и клиническим рекомендациям.' },
-  { icon: HeartHandshake, title: 'Забота о пациенте', desc: 'Внимательное отношение и сопровождение на каждом этапе.' },
-  { icon: Microscope, title: 'Точная диагностика', desc: 'Собственная лаборатория и оборудование экспертного класса.' },
-  { icon: Users, title: 'Сильная команда', desc: '120 врачей высшей и первой категории под одной крышей.' },
-]
+const valueIcons = [ShieldCheck, HeartHandshake, Microscope, Users]
 
 export default function About() {
+  const t = useT()
+  const { stats } = useContent()
+
   return (
-    <Page title="О клинике">
+    <Page title={t.nav.about}>
       <PageHeader
-        title="О клинике AURA"
-        subtitle="Современный медицинский центр, объединивший опытных врачей, технологии и человечный подход."
-        crumbs={[{ label: 'О клинике' }]}
+        title={t.about.title}
+        subtitle={t.about.subtitle}
+        crumbs={[{ label: t.nav.about }]}
       />
       <section className="section-sm" style={{ paddingTop: 24 }}>
         <div className="container">
           <div className={styles.intro}>
             <Reveal dir="left">
               <div className={styles.photo}>
-                <Avatar src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=900&q=70" name="Клиника AURA" className={styles.photoImg} />
+                <Avatar src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=900&q=70" name="AURA" className={styles.photoImg} />
               </div>
             </Reveal>
             <Reveal dir="right">
               <div className={styles.text}>
-                <span className="eyebrow">Наша история</span>
-                <h2 className="section-title">15 лет заботы о здоровье</h2>
-                <p>Клиника AURA открылась с простой идеей — сделать качественную медицину доступной, понятной и комфортной. Сегодня это многопрофильный центр, где ежегодно получают помощь более 25 000 пациентов.</p>
-                <p>Мы инвестируем в технологии и людей: современные диагностические комплексы, цифровой личный кабинет и команда врачей, которым доверяют. Наша цель — чтобы каждый визит приближал вас к здоровью.</p>
-                <Link to="/booking" className="btn btn-primary"><CalendarPlus size={18} /> Записаться на приём</Link>
+                <span className="eyebrow">{t.about.eyebrow}</span>
+                <h2 className="section-title">{t.about.historyTitle}</h2>
+                <p>{t.about.p1}</p>
+                <p>{t.about.p2}</p>
+                <Link to="/booking" className="btn btn-primary"><CalendarPlus size={18} /> {t.common.bookAppointment}</Link>
               </div>
             </Reveal>
           </div>
@@ -46,17 +45,20 @@ export default function About() {
             {stats.map((s) => <StatCounter key={s.label} stat={s} />)}
           </div>
 
-          <Reveal dir="up"><h2 className="section-title" style={{ marginTop: 64 }}>Наши ценности</h2></Reveal>
+          <Reveal dir="up"><h2 className="section-title" style={{ marginTop: 64 }}>{t.about.valuesTitle}</h2></Reveal>
           <div className={styles.values}>
-            {values.map((v, i) => (
-              <Reveal key={v.title} dir="up" delay={i * 0.06}>
-                <article className={styles.value}>
-                  <span className={styles.valIcon}><v.icon size={24} /></span>
-                  <h3>{v.title}</h3>
-                  <p>{v.desc}</p>
-                </article>
-              </Reveal>
-            ))}
+            {t.about.values.map((v, i) => {
+              const Ico = valueIcons[i]
+              return (
+                <Reveal key={v.title} dir="up" delay={i * 0.06}>
+                  <article className={styles.value}>
+                    <span className={styles.valIcon}><Ico size={24} /></span>
+                    <h3>{v.title}</h3>
+                    <p>{v.desc}</p>
+                  </article>
+                </Reveal>
+              )
+            })}
           </div>
         </div>
       </section>

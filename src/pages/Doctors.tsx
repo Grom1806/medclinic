@@ -4,23 +4,28 @@ import Page from '../components/Page'
 import PageHeader from '../components/PageHeader'
 import Reveal from '../components/Reveal'
 import DoctorCard from '../components/DoctorCard'
-import { doctors, specialties } from '../data/doctors'
+import { useDoctors } from '../data/doctors'
+import { useT } from '../i18n'
 import styles from './Doctors.module.css'
 
 type Sort = 'rating' | 'priceAsc' | 'priceDesc' | 'experience'
 
 export default function Doctors() {
+  const t = useT()
+  const doctors = useDoctors()
   const [query, setQuery] = useState('')
-  const [spec, setSpec] = useState('Все')
+  const [spec, setSpec] = useState('') // '' === all
   const [gender, setGender] = useState<'all' | 'male' | 'female'>('all')
   const [onlineOnly, setOnlineOnly] = useState(false)
   const [sort, setSort] = useState<Sort>('rating')
+
+  const cats = useMemo(() => Array.from(new Set(doctors.map((d) => d.category))), [doctors])
 
   const filtered = useMemo(() => {
     let list = doctors.filter((d) => {
       const q = query.trim().toLowerCase()
       const matchQ = !q || d.name.toLowerCase().includes(q) || d.specialty.toLowerCase().includes(q)
-      const matchSpec = spec === 'Все' || d.category === spec
+      const matchSpec = spec === '' || d.category === spec
       const matchGender = gender === 'all' || d.gender === gender
       const matchOnline = !onlineOnly || d.online
       return matchQ && matchSpec && matchGender && matchOnline
@@ -32,14 +37,14 @@ export default function Doctors() {
       return b.experience - a.experience
     })
     return list
-  }, [query, spec, gender, onlineOnly, sort])
+  }, [doctors, query, spec, gender, onlineOnly, sort])
 
   return (
-    <Page title="Врачи">
+    <Page title={t.nav.doctors}>
       <PageHeader
-        title="Каталог врачей"
-        subtitle="Найдите специалиста по направлению, опыту и стоимости приёма. Все врачи — с подтверждённой квалификацией."
-        crumbs={[{ label: 'Врачи' }]}
+        title={t.doctors.title}
+        subtitle={t.doctors.subtitle}
+        crumbs={[{ label: t.nav.doctors }]}
       />
 
       <section className="section-sm" style={{ paddingTop: 24 }}>
@@ -49,35 +54,36 @@ export default function Doctors() {
               <Search size={18} />
               <input
                 type="text"
-                placeholder="Поиск по имени или специальности"
+                placeholder={t.doctors.search}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                aria-label="Поиск врача"
+                aria-label={t.doctors.search}
               />
             </div>
-            <select value={spec} onChange={(e) => setSpec(e.target.value)} aria-label="Специализация">
-              {specialties.map((s) => <option key={s} value={s}>{s === 'Все' ? 'Все специализации' : s}</option>)}
+            <select value={spec} onChange={(e) => setSpec(e.target.value)} aria-label={t.doctors.allSpec}>
+              <option value="">{t.doctors.allSpec}</option>
+              {cats.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
-            <select value={gender} onChange={(e) => setGender(e.target.value as typeof gender)} aria-label="Пол">
-              <option value="all">Любой пол</option>
-              <option value="male">Мужской</option>
-              <option value="female">Женский</option>
+            <select value={gender} onChange={(e) => setGender(e.target.value as typeof gender)} aria-label={t.doctors.anyGender}>
+              <option value="all">{t.doctors.anyGender}</option>
+              <option value="male">{t.doctors.male}</option>
+              <option value="female">{t.doctors.female}</option>
             </select>
-            <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Сортировка">
-              <option value="rating">По рейтингу</option>
-              <option value="experience">По опыту</option>
-              <option value="priceAsc">Сначала дешевле</option>
-              <option value="priceDesc">Сначала дороже</option>
+            <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label={t.doctors.sortRating}>
+              <option value="rating">{t.doctors.sortRating}</option>
+              <option value="experience">{t.doctors.sortExperience}</option>
+              <option value="priceAsc">{t.doctors.sortPriceAsc}</option>
+              <option value="priceDesc">{t.doctors.sortPriceDesc}</option>
             </select>
             <label className={styles.toggle}>
               <input type="checkbox" checked={onlineOnly} onChange={(e) => setOnlineOnly(e.target.checked)} />
-              <span>Онлайн-приём</span>
+              <span>{t.doctors.onlineOnly}</span>
             </label>
           </div>
 
           <div className={styles.resultRow}>
             <SlidersHorizontal size={16} />
-            <span>Найдено специалистов: <strong>{filtered.length}</strong></span>
+            <span>{t.doctors.found} <strong>{filtered.length}</strong></span>
           </div>
 
           {filtered.length > 0 ? (
@@ -87,7 +93,7 @@ export default function Doctors() {
               ))}
             </div>
           ) : (
-            <div className={styles.empty}>По заданным фильтрам врачи не найдены. Попробуйте смягчить условия.</div>
+            <div className={styles.empty}>{t.doctors.empty}</div>
           )}
         </div>
       </section>
